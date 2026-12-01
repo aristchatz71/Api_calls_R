@@ -305,7 +305,7 @@ load_bim_results <- function(headers, experiment_id, ontology) {
 #Testing Each Function
 # 1. Create a project
 new_project <- list(
-  title = "New_ZISISR_1908",
+    title = "New_testexperiment_1",
   description = "A project created using R"
 )
 project_id <- create_project(headers, new_project)
@@ -313,7 +313,7 @@ project_id <- create_project(headers, new_project)
 # 2. Create an experiment
 input_ids <- get_input_dataset("input_dataset.csv")  # Adjust the path to your dataset
 bim_input <- list(
-  title = "Experiment_1908",
+  title = "testxperiment_1",
   description = "Experiment created using R.",
   project = project_id,
   parameters = list(

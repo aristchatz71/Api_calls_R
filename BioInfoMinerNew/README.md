@@ -110,7 +110,7 @@ bim_input <- list(
   project     = project_id,
   parameters  = list(
     input_ids        = input_ids,    # unified gene list input
-    fold_change_type = "log",
+    fold_change_type = "none",       # "none" or "log or "natural"
     corrected_pvalue = 0.05,
     id_type          = "gene_symbol",
     organism         = "hsapiens"

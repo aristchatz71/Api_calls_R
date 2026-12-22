@@ -1,10 +1,12 @@
 library(rlang)
 transform_ontology_string <- function(ontology) {
-  ontology_map <- list(
+  ontology_map <- list(        #the ontologies currently supported by BIM
     go = "GO",
     reactome = "Reactome",
     mgimp = "MGIMP",
-    hpo = "HPO"
+    hpo = "HPO",
+    cl="CL",
+    mondo="MONDO"
   )
   return(ontology_map[[tolower(ontology)]] %||% "all")
 }
@@ -16,7 +18,7 @@ get_GO_subontologies <- function() {
 
 get_all_ontologies <- function(organism) {
   ontologies_map <- list(
-    hsapiens = c("GO", "MGIMP", "Reactome", "HPO"),
+    hsapiens = c("GO", "MGIMP", "Reactome", "HPO", "CL", "MONDO"), # the ontologies currently supported by BIM in each organism 
     mmusculus = c("GO", "MGIMP", "Reactome"),
     rnorvegicus = c("GO", "MGIMP", "Reactome")
   )

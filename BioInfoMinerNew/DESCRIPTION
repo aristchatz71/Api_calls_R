@@ -3,9 +3,9 @@ Type: Package
 Title: BioInfoMiner API Helper
 Version: 0.1.0
 Authors@R: 
-    person("Your", "Dimitris zisis",
-           email = "zisis@e-nios.com",
-           role = c("aut", "cre"))
+    person("Your", "Aristotelis Chatziioannou",
+           email = "achatzi@e-nios.com",
+           role = c("dev", "head"))
 Description: A package to interact with the BioInfoMiner API for creating projects, running experiments, and fetching results.
 License: MIT
 Encoding: UTF-8

@@ -56,9 +56,56 @@ delete_project <- function(headers, project_id) {
 
 # # Function to upload input dataset and Function to create an experiment
 
-get_input_dataset <- function(dataset_name) {
-  csv_content <- readChar(dataset_name, file.info(dataset_name)$size)
-  return(csv_content)
+get_input_dataset <- function(dataset_name, verbose = TRUE) {
+  if (!file.exists(dataset_name)) {
+    stop("File not found: ", dataset_name)
+  }
+  
+  # Read raw lines safely
+  rawLines <- readLines(dataset_name, n = -1L, ok = TRUE, warn = FALSE)
+  
+  # Remove the embedded header row
+  clean_lines <- rawLines[!grepl("None,log2(FC),P-adj", rawLines, fixed = TRUE)]
+  
+  # Parse into a 3-column data frame
+  de <- read.csv(
+    text = clean_lines,
+    header = FALSE,
+    col.names = c("name", "logFC", "FDR"),
+    stringsAsFactors = FALSE
+  )
+  
+  # Filter out invalid or missing gene names
+  de <- de[!is.na(de$name) & de$name != "None" & de$name != "", ]
+  n_before <- nrow(de)
+  
+  # Deduplicate exact rows, then resolve conflicting rows by lowest FDR
+  de <- de[!duplicated(de), ]
+  if (any(duplicated(de$name))) {
+    warning("Some genes have conflicting rows; keeping the row with the lowest FDR.")
+    de <- de[order(de$FDR), ]
+    de <- de[!duplicated(de$name), ]
+  }
+  
+  # Print summary if verbose is TRUE
+  if (verbose) {
+    cat(sprintf(
+      "Genes read: %d, after removing duplicates: %d (up %d, down %d)\n",
+      n_before, nrow(de), sum(de$logFC > 0), sum(de$logFC < 0)
+    ))
+  }
+  # Structure as a single newline-separated string for BioInfoMiner
+  input_ids <- paste(
+    sprintf(
+      "%s,%s,%s",
+      de$name,
+      format(de$logFC, digits = 15, trim = TRUE),
+      format(de$FDR, digits = 15, trim = TRUE)
+    ),
+    collapse = "\n"
+  )
+  
+  return(input_ids)
 }
 
 create_bim_experiment <- function(headers, bim_input) {
